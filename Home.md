@@ -1,4 +1,4 @@
-The drift-vaults program is a proof-of-concept example of composing on top of [drift protocol-v2](https://github.com/drift-labs/protocol-v2). It's a permissionless method for a group to deposit and withdraw into a shared pool (or "vault") managed by a single delegate. The vault's delegate has limited ability to place and cancel orders on behalf of the pooled user account.
+The drift-vaults program is a proof-of-concept example of composing on top of [drift protocol-v2](https://github.com/drift-labs/protocol-v2). It's a permissionless method for a group to deposit and withdraw into a shared pool (or "vault") managed by a single delegate. The vault's delegate is limited to only place/cancel orders on behalf of the pooled user account.
 
 ### Initialization
 Upon vault initialization, a vault manager can set:
