@@ -1,47 +1,51 @@
-The drift-vaults program is a proof-of-concept example of composing on top of [drift protocol-v2](https://github.com/drift-labs/protocol-v2). It's an open, permissionless contract for a group to deposit and withdraw into a shared pool (or "vault") managed by a single delegate. The vault's delegate is limited to only place/cancel orders on behalf of the pooled user account. For their services, the vault manager can set custom terms for the agreement.
+The drift-vaults program is a proof-of-concept example built atop  [drift protocol-v2](https://github.com/drift-labs/protocol-v2). It's an open, permissionless program that facilitates the deposit and withdrawal of tokens into a shared pool, or "vault," managed by a single delegat. The delegate only has the power to place or cancel orders on behalf of the user pool. For their services, the vault manager may set custom terms for the arangement.
 
 ### Initialization
 Upon vault initialization, a vault manager can set:
 - `name` (unique identity for the vault)
-- `management fee` (can only be updated lower)
-- `performance fee` (can only be updated lower)
-- `redemption period` (can only be updated lower)
+- `management fee` (after initialization, can only be lowered)
+- `performance fee` (after initialization, can only be lowered)
+- `redemption period` (after initialization, can only be shortened)
 - `permissioned` (optional, only vault manager can initialize new vault depositor accounts)
 
 ### Deposit / Withdraw
 Vault depositors can choose a vault to deposit in upon withdraw receive their pro-rata share of the pool (after fees). Withdraws first require a request, followed by waiting the custom redemption period, then ultimately withdrawing. The value received is the worse of the before and after value, which gives the remaining depositors the best outcome and avoids the ability to 'target' or 'punish' the particular user withdrawing when there are others still in the pool.
 
 ### Fees
-Fees parameters are in `PERCENTAGE_PRECISION` (1e6) and annualized.
+Fees parameters are in `PERCENTAGE_PRECISION` (1e6) and are annualized.
 
-Management fees are charged across the entire vault (and only when there are non-manager deposits). They are compounding upon action, so with frequent vault depositors actions the fee is slightly **lower**.
+Management fees, applicable only when there are non-manager deposits, are charged across the entire vault. They compound upon action, meaning that frequent depositor actions slightly **reduce** the annualized fee.
 
-Performance fees are calculated upon per depositor action and can also be 'triggered' periodically. "Watermarks" are tracked to ensure no double charging for oscillating or drawdown. Note that this fee cannot be clawed back.
+Performance fees are calculated per depositor action and can be 'triggered' periodically. "Watermarks" are maintained to prevent double charging in case of performance fluctuation or drawdown. Note, this fee cannot be reclaimed once charged.
+
 
 
 ### Liquidations
-In the event that a vault depositor withdraw attempt violates the account's initial margin requirement (i.e the vault manager's delegate is running the account with too much leverage), the vault depositor can temporarily take over the account and close out positions. Vault managers can track outstanding total withdraw requests to ensure their strategies don't consume too much margin to allow for depositor take overs. A custom set redemption period can help give time for certain strategy to 'unwind' safely/prudently.
+After requesting and waiting the redemption period, if a vault depositor's withdrawal attempt breaches the account's initial margin requirement (i.e., the vault manager's delegate is over-leveraging the account), the depositor can temporarily assume delegate control over the pooled account to close out positions. Vault managers can/should monitor total outstanding withdrawal requests (conveniently stored on the vault account) to ensure their strategies don't overuse margin, and avoid depositor takeovers. The custom set redemption period can provide time for the delegate's strategies to unwind safely and prudently.
+
 
 ### Risks
-This design/implementation is not trustless between depositors and vault managers. If the vault manager's reputation or other stake is not there the incentives can be mismatched. Simply put, so long as the amount managed exceeds any manager personal stake, the adversarial incentive is to drain the vault by placing losing trades to another account. Thus it is very important for depositors to trust the vault manager as there is no on-chain method for recourse.
+This is an experimental implementation that has not been extensively tested or audited by any third party.
 
-If you are a developer or mechanism designer with ideas on creating stronger 'skin-the-game' relationship, please share in [Issues](https://github.com/drift-labs/drift-vaults/issues)
+This design is not completely trustless between depositors and vault managers. Without the manager's reputation or other stakes, the incentives can be misaligned. If the amount managed exceeds the manager's personal stake, there's a risk of draining the vault by placing losing trades to another account. Therefore, it is essential for depositors to trust the vault manager since there is no on-chain method for recourse.
+
+Developers or mechanism designers with ideas for creating a more robust 'skin-in-the-game' relationship are encouraged to share in [Issues](https://github.com/drift-labs/drift-vaults/issues)
 
 
 ### Design Space
 
 Below are a few example use cases:
 
-* pooled market making 
-> a single market maker who wants run a strategy multiple passive capital providers. each one gets pro-rata performance.
-> permissioned assumes there is some off-chain trust/relationship
-> 0 management fee, 5% performance fee, 3-day redemption period to incentivize manager returns for strategy
+* Pooled Market Making 
+> single market maker wishes to run a strategy with multiple passive capital providers. Each one receives pro-rata performance.
+> Permissioned assumes an off-chain trust/relationship.
+> A 0% management fee, 5% performance fee, and a 3-day redemption period incentivize manager returns for the strategy.
 
-* index fund
-> manager creates vault with 0% performance fee and .1% management fee offering a crypto market-cap weighted basket
-> 1-day redemption period for time for rebalancing
+* Index Fund
+> A manager creates a vault with a 0% performance fee and 0.1% management fee, offering a crypto market-cap weighted basket.
+> A 1-day redemption period is provided for rebalancing.
 
-* leverage lending
-> manager deposits $1 and adds -1000% manager fee, 0 redemption period (paying depositors for providing capital)
-> depositors come in, enticed by negative fee, and give manager access to more margin.
-> depositors can take over whenever they deem the manager fee isnt worth it (e.g. manager owned is too low or zero)
+* Leverage Lending
+> A manager deposits $1 and adds a -1000% manager fee, with a 0 redemption period, effectively paying depositors for providing capital.
+> Depositors, enticed by the negative fee, give the manager access to more margin.
+> Depositors can take over whenever they feel the manager fee isn't worth it (e.g., if the manager's stake is too low or zero).
