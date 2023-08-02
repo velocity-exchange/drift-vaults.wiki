@@ -7,6 +7,8 @@ Upon vault initialization, a vault manager can set:
 - `performance fee` (after initialization, can only be lowered)
 - `redemption period` (after initialization, can only be shortened)
 - `permissioned` (optional, only vault manager can initialize new vault depositor accounts)
+- `max_deposits` (optional, after initialization, can go up/down, applies only for new deposit attempts)
+- `min_lp_deposit` (optional, after initialization, can go up/down, applies only for new deposit attempts)
 
 ### Deposit / Withdraw
 Vault depositors can choose a vault to deposit in upon withdraw receive their pro-rata share of the pool (after fees). Withdraws first require a request, followed by waiting the custom redemption period, then ultimately withdrawing. The value received is the worse of the before and after value, which gives the remaining depositors the best outcome and avoids the ability to 'target' or 'punish' the particular user withdrawing when there are others still in the pool.
@@ -21,7 +23,7 @@ Performance fees are calculated per depositor action and can be 'triggered' peri
 
 
 ### Liquidations
-After requesting and waiting the redemption period, if a vault depositor's withdrawal attempt breaches the account's initial margin requirement (i.e., the vault manager's delegate is over-leveraging the account), the depositor can temporarily assume delegate control over the pooled account to close out positions. Vault managers can/should monitor total outstanding withdrawal requests (conveniently stored on the vault account) to ensure their strategies don't overuse margin, and avoid depositor takeovers. The custom set redemption period can provide time for the delegate's strategies to unwind safely and prudently.
+After requesting and waiting the redemption period, if a vault depositor's withdrawal attempt breaches the account's initial margin requirement (i.e., the vault manager's delegate is over-leveraging the account), the depositor can temporarily assume delegate control over the pooled account to close out positions in exchange enforced reduce-only mode (until they withdraw or up to 1 hour). The original delegate is then restored afterwards. Vault managers can/should monitor total outstanding withdrawal requests (conveniently stored on the vault account) to ensure their strategies don't overuse margin, and avoid depositor takeovers. The custom set redemption period can provide time for the delegate's strategies to unwind safely and prudently.
 
 
 ### Risks
