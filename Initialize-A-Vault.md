@@ -1,6 +1,8 @@
 Vaults initialization are fully permissionless, so anyone can setup their own vault with desired configuration.
 
-The cli is in the ts sdk of the vault repo, get it with:
+A [cli utility](https://github.com/drift-labs/drift-vaults/tree/master/ts/sdk) is provided to aid in the creation of vaults.
+
+# Clone and install dependencies for the cli
 ```
 git clone git@github.com:drift-labs/drift-vaults.git
 cd ts/sdk
@@ -8,6 +10,7 @@ yarn
 yarn cli --help
 ```
 
+# Example usage
 To initialize a new vault:
 ```
 yarn cli init-vault \
