@@ -54,11 +54,10 @@ shares_lost = withdraw_shares - current_value_in_shares
 The user simply receives the `min(amount_0, amount_1)`, and the `shares` calculated during the withdraw request are subtracted from `total_shares` and `user_shares`, effectively sharing any pnl earned by the withdrawing user with remaining depositors.
 
 
-# Example Scenarios
+# Example Scenario
 
 Below are some examples of the shares carried out by the vault based on user interactions. The examples build on each other (i.e. user2 deposits after user1)
 
-## Deposit
 
 1. user1 deposits `100_000 USDC`
 
