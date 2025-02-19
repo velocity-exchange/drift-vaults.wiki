@@ -65,16 +65,42 @@ Below are some examples of the shares carried out by the vault based on user int
 ```
 total depositors = 1
 vault equity = 100_000 USDC
-total shares = 100_000
+total shares = 100_000_000_000
 share price = 1 USDC
-user1 shares = 100_000
+user1 shares = 100_000_000_000
 ```
 
 2. user2 deposits `200_000 USDC`
 ```
 total depositors = 2
 vault equity = 300_000 USDC
-total shares = 300_000
+total shares = 300_000_000_000
 share price = 1 USDC
-user2 shares = 200_000
+user2 shares = 200_000_000_000
 ```
+
+3. vault is up 10% and user1 requests to withdraw 100% of their deposit
+```
+total depositors = 2
+vault equity = 330_000 USDC
+total shares = 300_000_000_000
+share price = 1.1 USDC
+user1 withdraw_shares = 100_000_000_000
+user1 withdraw_amount = 110_000
+```
+
+4. vault goes up 10% more, user1 cancels their request
+```
+total depositors = 2
+vault equity = 363_000 USDC
+total shares = 286_956_521_739
+share price = 1.265 USDC
+
+user1 shares = 86_956_521_739
+user1 equity = 363_000 * 86_956_521_739 / 286_956_521_739 = 109,999.999999885 (roughly the amount at withdraw request time)
+
+user2 shares = 200_000_000_000
+user2 equity = 363_000 * 200_000_000_000 / 286_956_521_739 = 253,000.000000115
+```
+
+Total change in share price since inception is 26.5%, which matches user2's equity change, user1 forfeited their pnl during the withdrawal window.
