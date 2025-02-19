@@ -117,3 +117,27 @@ user1 equity = 326_700 * 86_956_521_739 / 286_956_521_739 = 98,999.9999998965
 user2 shares = 200_000_000_000
 user2 equity = 326_700 * 200_000_000_000 / 286_956_521_739 = 227,700.0000001035
 ```
+
+6. user1 requests to withdraw all shares
+```
+total depositors = 2
+vault equity = 326_700 USDC
+total shares = 300_000_000_000
+share price = 1.089 USDC
+user1 withdraw_shares = 86_956_521_739
+user1 withdraw_amount = 98_999.999999
+```
+
+7. vault loses 50% by the time they complete withdraw user1 withdraw request. State of vault after user withdraws
+```
+total depositors = 1
+vault equity = 113_850 USDC
+total shares = 200_000_000_000
+share price = 1.089 USDC
+
+user1 shares after = 0
+user1 amount withdrawn = 49_499.999999
+
+user2 shares = 200_000_000_000
+user2 equity = 113_850 * 200_000_000_000 / 200_000_000_000 = 113_850
+```
