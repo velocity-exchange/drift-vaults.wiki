@@ -104,3 +104,17 @@ user2 equity = 363_000 * 200_000_000_000 / 286_956_521_739 = 253,000.000000115
 ```
 
 Total change in share price since inception is 26.5%, which matches user2's equity change, user1 forfeited their pnl during the withdrawal window.
+
+5. vault loses 10%
+```
+total depositors = 2
+vault equity = 326_700 USDC
+total shares = 286_956_521_739
+share price = 1.1385 USDC
+
+user1 shares = 86_956_521_739
+user1 equity = 326_700 * 86_956_521_739 / 286_956_521_739 = 98,999.9999998965
+
+user2 shares = 200_000_000_000
+user2 equity = 326_700 * 200_000_000_000 / 286_956_521_739 = 227,700.0000001035
+```
