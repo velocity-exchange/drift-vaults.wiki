@@ -18,7 +18,6 @@ yarn cli init-vault \
 ```
 Which will output a base 58 blob that you can [initialize a Squads transaction with](#Generate-transactions-for-multisig).
 
-[Example transaction: Squads owned vault initialized on devnet](https://solana.fm/tx/52gLhq6NvNzxmDW2Bgzx7cwy15aBXGLzJfrfXscmmnLFyZ3hChfjGVPQWiVLp2gbiZwXfevh8tq7zfPrqPQJnkv9?cluster=devnet-solana)
 
 ## Update manager for existing vault
 
