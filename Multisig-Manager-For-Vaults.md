@@ -8,11 +8,11 @@ For a new vault, a multisig can be set as the manager at inception by including 
 
 ```bash
 yarn cli init-vault \
---name="multisig test 1" \
---market-index=0 \
---redeem-period=300 \
---profit-share=0.1 \
---min-deposit-amount=100 \
+--name=<VAULT_NAME> \
+--market-index=<VAULT_SPOT_MARKET_INDEX> \
+--redeem-period=<VAULT_REDEMPTION_PERIOD_S> \
+--profit-share=<VAULT_PROFIT_SHARE_PCT> \
+--min-deposit-amount=<VAULT_MIN_DEPOSIT_AMOUNT> \
 --manager=<MULTISIG_ADDRESS> \
 --dump-transaction-message
 ```
