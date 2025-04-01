@@ -144,7 +144,7 @@ user2 equity = 113_850 * 200_000_000_000 / 200_000_000_000 = 113_850
 
 # Fuel
 
-In Drift, fuel is stored in the [`UserStats`](https://github.com/drift-labs/protocol-v2/blob/77aae52b0a9a291dcab00e4b10f8ff9b32d2f500/programs/drift/src/state/user.rs#L1745-L1758) account. Since each `Vault` is an authority on Drift, they each have their own `UserStats` account and associated fuel. `VaultDepositor`s share of the vault fuel is lazily updated as they interact with the drift-vaults program.
+In Drift, fuel is stored in the [`UserStats`](https://github.com/drift-labs/protocol-v2/blob/77aae52b0a9a291dcab00e4b10f8ff9b32d2f500/programs/drift/src/state/user.rs#L1745-L1758) account. Since each `Vault` is an authority on Drift, they each have their own `UserStats` account and associated fuel. Each `VaultDepositor`s share of the vault fuel is lazily updated as they interact with the drift-vaults program, or when the manager or user calls the `update_cumulative_fuel_amount` instruction.
 
 ## Fuel share distribution
 
@@ -166,4 +166,6 @@ This is the **default** behavior. Managers earn zero fuel and all fuel [is share
 
 In this mode `SHARES_DENOMINATOR = vault.total_shares` (which includes the manager's total share of the vault). Managers may switch to this mode by calling the `manager_update_fuel_distribution_mode` instruction. ([Typescript sdk function](https://github.com/drift-labs/drift-vaults/blob/6bbd2d86077178ed9b61355b9e692fa535555b89/ts/sdk/src/vaultClient.ts#L3223))
 
+## Feature Activation
 
+The Fuel sharing feature went live around March 3, 2025. Prior to this feature being deployed, fuel was not shared with depositors. At the instant of feature activation, fuel was shared with all users in vaults as if they have been in the vault since inception. After feature activation, users earn fuel based also on the timing of their participation in the vault, if users withdraw they will still be entitled to any fuel earned while they were in the vault.
