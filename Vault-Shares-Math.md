@@ -141,3 +141,29 @@ user1 amount withdrawn = 49_499.999999
 user2 shares = 200_000_000_000
 user2 equity = 113_850 * 200_000_000_000 / 200_000_000_000 = 113_850
 ```
+
+# Fuel
+
+In Drift, fuel is stored in the [`UserStats`](https://github.com/drift-labs/protocol-v2/blob/77aae52b0a9a291dcab00e4b10f8ff9b32d2f500/programs/drift/src/state/user.rs#L1745-L1758) account. Since each `Vault` is an authority on Drift, they each have their own `UserStats` account and associated fuel. `VaultDepositor`s share of the vault fuel is lazily updated as they interact with the drift-vaults program.
+
+## Fuel share distribution
+
+[implementation](https://github.com/drift-labs/drift-vaults/blob/6bbd2d86077178ed9b61355b9e692fa535555b89/programs/drift_vaults/src/state/vault.rs#L155-L166).
+
+
+Each user's fuel is:
+```
+user_fuel_share = VaultDepositor.shares / SHARES_DENOMINATOR
+```
+
+### `fuel_distribution_mode = FuelDistributionMode::UsersOnly` (default behavior)
+
+In this mode `SHARES_DENOMINATOR = vault.user_shares`
+
+This is the **default** behavior. Managers earn zero fuel and all fuel [is shared amongst users based on pro-rata shares of all user shares].
+
+### `fuel_distribution_mode = FuelDistributionMode::UsersAndManager`
+
+In this mode `SHARES_DENOMINATOR = vault.total_shares` (which includes the manager's total share of the vault). Managers may switch to this mode by calling the `manager_update_fuel_distribution_mode` instruction. ([Typescript sdk function](https://github.com/drift-labs/drift-vaults/blob/6bbd2d86077178ed9b61355b9e692fa535555b89/ts/sdk/src/vaultClient.ts#L3223))
+
+
