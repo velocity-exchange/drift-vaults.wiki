@@ -144,7 +144,7 @@ user2 equity = 113_850 * 200_000_000_000 / 200_000_000_000 = 113_850
 
 # Fuel
 
-In Drift, fuel is stored in the [`UserStats`](https://github.com/drift-labs/protocol-v2/blob/77aae52b0a9a291dcab00e4b10f8ff9b32d2f500/programs/drift/src/state/user.rs#L1745-L1758) account. Since each `Vault` is an authority on Drift, they each have their own `UserStats` account and associated fuel. Each `VaultDepositor`s share of the vault fuel is lazily updated as they interact with the drift-vaults program, or when the manager or user calls the `update_cumulative_fuel_amount` instruction.
+In Drift, Fuel is stored in the [`UserStats`](https://github.com/drift-labs/protocol-v2/blob/77aae52b0a9a291dcab00e4b10f8ff9b32d2f500/programs/drift/src/state/user.rs#L1745-L1758) account. Since each `Vault` is an authority on Drift, they each have their own `UserStats` account and associated fuel. Each `VaultDepositor`s share of the vault fuel is lazily updated as they interact with the drift-vaults program, or when the manager or user calls the `update_cumulative_fuel_amount` instruction.
 
 ## Fuel share distribution
 
