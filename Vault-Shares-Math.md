@@ -168,4 +168,4 @@ In this mode `SHARES_DENOMINATOR = vault.total_shares` (which includes the manag
 
 ## Feature Activation
 
-The Fuel sharing feature went live around March 3, 2025. Prior to this feature being deployed, fuel was not shared with depositors. At the instant of feature activation, fuel was shared with all users in vaults as if they have been in the vault since inception. After feature activation, users earn fuel based also on the timing of their participation in the vault, if users withdraw they will still be entitled to any fuel earned while they were in the vault.
+The Fuel sharing feature went live at slot 324568840 (March 4, 2025 17:19:50 UTC). Prior to this feature being deployed, fuel was not shared with depositors. At the instant of feature activation, fuel was shared with all users in vaults as if they have been in the vault since inception. After feature activation, users earn fuel based also on the timing of their participation in the vault, if users withdraw they will still be entitled to any fuel earned while they were in the vault.
