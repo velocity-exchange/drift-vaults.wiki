@@ -170,3 +170,4 @@ yarn cli manager-update-borrow \
   --vault-address=A6VbY18DDpnzm8tCsr8m6mFxaDdDtzHjrVCVSFyyXnGV \
   --new-borrow-value=42000
 ```
+[devnet tx](https://solana.fm/tx/5Kkqge7k5YcFUTi7FwhZyB52uYupfsJoejfMXkwjtrtyCkaXM3XnyA8unWTGbxY2y73iFuXNDJ4k8AsNbrLx2ZHm?cluster=devnet-solana)
