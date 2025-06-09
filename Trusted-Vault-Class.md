@@ -41,7 +41,7 @@ manager:        <MANAGER_ADDRESS>
 ...
 ```
 
-# 2)
+# 2) Borrowing from the vault
 
 Borrow from the vault (this example borrows USDC from the vault, but it can be any spot market index)
 ```
