@@ -1,4 +1,6 @@
-This page explains how to initialize nad operate a Trusted Vault.
+This page explains how to initialize and operate a Trusted Vault.
+
+⚠️: Vault depositors in `Trusted Vault`s place a lot of trust in the vault manager due to the additional capabilities granted to them as outlined in this page. 
 
 # 1) Initialize the Vault
 
