@@ -19,7 +19,7 @@ You will probably also want to enable margin trading for this type of vault:
 yarn cli manager-update-margin-trading-enabled --vault-address=<VAULT_ADDRESS> --enabled=true
 ```
 
-[The devnet vault used for this example: `A6VbY18DDpnzm8tCsr8m6mFxaDdDtzHjrVCVSFyyXnGV`](https://beta.drift.trade/overview/history/deposits?userAccount=BwYL894wxswHHAmLThDnH9YJvKAjzwDRteByo1ipgptC)
+The devnet vault used for this example: [`A6VbY18DDpnzm8tCsr8m6mFxaDdDtzHjrVCVSFyyXnGV`](https://beta.drift.trade/overview/history/deposits?userAccount=BwYL894wxswHHAmLThDnH9YJvKAjzwDRteByo1ipgptC)
 
 # 1.1) Request for vault class to be updated
 
