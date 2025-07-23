@@ -27,7 +27,7 @@ After requesting and waiting the redemption period, if a vault depositor's withd
 
 
 ### Risks
-This is an experimental implementation that has not been extensively tested or audited by any third party.
+Drift-vaults audit report can be found [here](https://github.com/drift-labs/audits/blob/master/drift-vaults/neodyme.pdf).
 
 This design is not completely trustless between depositors and vault managers. Without the manager's reputation or other stakes, the incentives can be misaligned. If the amount managed exceeds the manager's personal stake, there's a risk of draining the vault by placing losing trades to another account. Therefore, it is essential for depositors to trust the vault manager since there is no on-chain method for recourse.
 
